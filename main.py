@@ -2,7 +2,6 @@ import requests
 
 
 def ambil_user(akhdnm):
-    """Mengambil data profil user dari GitHub API."""
     url = f"https://api.github.com/users/{akhdnm}"
     respons = requests.get(url, timeout=10)
     if respons.status_code == 200:
@@ -11,7 +10,6 @@ def ambil_user(akhdnm):
 
 
 def tampilkan_profil(data):
-    """Menampilkan informasi profil user GitHub di terminal."""
     print("\n=== Profil GitHub ===")
     print(f"akhdnm    : {data.get('login')}")
     print(f"Nama        : {data.get('name')}")
@@ -22,7 +20,6 @@ def tampilkan_profil(data):
 
 
 def ambil_repo(akhdanm):
-    """Mengambil daftar repository milik user dari GitHub API."""
     url = f"https://api.github.com/users/{akhdanm}/repos"
     respons = requests.get(url, timeout=10)
     if respons.status_code == 200:

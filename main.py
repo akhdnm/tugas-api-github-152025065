@@ -1,9 +1,9 @@
 import requests
 
 
-def ambil_user(username):
+def ambil_user(akhdnm):
     """Mengambil data profil user dari GitHub API."""
-    url = f"https://api.github.com/users/{username}"
+    url = f"https://api.github.com/users/{akhdnm}"
     respons = requests.get(url, timeout=10)
     if respons.status_code == 200:
         return respons.json()
@@ -13,7 +13,7 @@ def ambil_user(username):
 def tampilkan_profil(data):
     """Menampilkan informasi profil user GitHub di terminal."""
     print("\n=== Profil GitHub ===")
-    print(f"Username    : {data.get('login')}")
+    print(f"akhdnm    : {data.get('login')}")
     print(f"Nama        : {data.get('name')}")
     print(f"Repo Publik : {data.get('public_repos')}")
     print(f"Followers   : {data.get('followers')}")
@@ -21,9 +21,9 @@ def tampilkan_profil(data):
     print(f"Dibuat pada : {data.get('created_at')}")
 
 
-def ambil_repo(username):
+def ambil_repo(akhdanm):
     """Mengambil daftar repository milik user dari GitHub API."""
-    url = f"https://api.github.com/users/{username}/repos"
+    url = f"https://api.github.com/users/{akhdanm}/repos"
     respons = requests.get(url, timeout=10)
     if respons.status_code == 200:
         return respons.json()
@@ -31,16 +31,16 @@ def ambil_repo(username):
 
 
 def main():
-    username = input("Masukkan username GitHub: ").strip()
-    data_user = ambil_user(username)
+    akhdnm = input("Masukkan akhdnm GitHub: ").strip()
+    data_user = ambil_user(akhdnm)
 
     if data_user is None:
-        print(f"User '{username}' tidak ditemukan.")
+        print(f"User '{akhdnm}' tidak ditemukan.")
         return
 
     tampilkan_profil(data_user)
 
-    repos = ambil_repo(username)
+    repos = ambil_repo(akhdnm)
     if repos is not None:
         print("\n=== 5 Repository Pertama ===")
         if not repos:
